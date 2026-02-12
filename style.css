@@ -1,0 +1,58 @@
+/* 3D Flip Animation Styles */
+
+/* The container that defines the 3D space */
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+/* The inner card container that holds front and back faces */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%; /* 16rem = h-64 equivalent */
+    min-height: 16rem; 
+    transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* State when flipped */
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Common styles for both faces */
+.card-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Safari */
+    backface-visibility: hidden;
+    border-radius: 0.75rem; /* rounded-xl */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Front Face (Chinese) */
+.card-front {
+    background-color: white;
+    border: 2px solid #f1f5f9; /* slate-100 */
+    color: #1e293b; /* slate-800 */
+    transform: rotateY(0deg);
+    z-index: 2;
+}
+
+/* Back Face (Spanish) */
+.card-back {
+    background-color: #4f46e5; /* indigo-600 */
+    color: white;
+    transform: rotateY(180deg);
+    z-index: 1;
+}
+
+/* Hover effect */
+.card:hover .card-inner {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
